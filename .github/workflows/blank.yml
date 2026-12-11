@@ -18,6 +18,12 @@ jobs:
 
       - name: Checkout Code
         uses: actions/checkout@v4
+        
+      - name: git leaks
+        run: sudo apt install gitleaks -y
+      - name: gitleaks scan
+        run: gitleaks detect source . -r gitleaks-report.json -f json
+           
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
